@@ -13,13 +13,13 @@
 
 ---
 
-Helpdesk and ticketing system for Login, powered by [Zammad](https://zammad.com). Authenticates users via Authentik LDAP.
+Helpdesk for Login, running on [Zammad](https://zammad.com) with Authentik LDAP authentication.
 
 ## Getting Started
 
 1. **Configure environment**
 
-   Create a `.env` file. See the [Zammad Docker documentation](https://docs.zammad.org/en/latest/install/docker-compose.html) for the full variable reference.
+   Create a `.env` file. See the [Zammad Docker docs](https://docs.zammad.org/en/latest/install/docker-compose.html) for all variables.
 
 2. **Start**
 
@@ -29,7 +29,7 @@ Helpdesk and ticketing system for Login, powered by [Zammad](https://zammad.com)
 
 ## Configuration
 
-Key variables (most have sensible defaults in `compose.yaml`):
+Key variables (defaults are in `compose.yaml`):
 
 | Name                  | Default                    | Notes                          |
 |-----------------------|----------------------------|--------------------------------|
