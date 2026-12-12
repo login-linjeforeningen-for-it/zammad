@@ -69,7 +69,7 @@ x-shared:
       LETSENCRYPT_HOST:
       LETSENCRYPT_EMAIL:
 
-    image: ${IMAGE_REPO:-ghcr.io/zammad/zammad}:${VERSION:-7.0.1-0000}
+    image: ghcr.io/zammad/zammad:7.2.4-0021
     restart: ${RESTART:-always}
     volumes:
       - zammad-backup:/var/tmp/zammad:ro  # needed for waiting on restore operations
@@ -147,13 +147,17 @@ services:
   zammad-scheduler:
     <<: *zammad-service
     command: ["zammad-scheduler"]
+    networks:
+      - default
+      - authentik_proxy
 
   zammad-websocket:
     <<: *zammad-service
     command: ["zammad-websocket"]
 
   authentik-ldap:
-    image: ghcr.io/goauthentik/ldap:${AUTHENTIK_TAG:-2026.2.1}
+    image: ghcr.io/goauthentik/ldap:2026.11.0
+    restart: ${RESTART:-always}
     networks:
       - authentik_proxy
     environment:
